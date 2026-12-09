@@ -142,9 +142,9 @@ body {
 /* Fine vertical alignment */
 .hero,
 .column {
-  transform: translateY(8px);
+  transform: translateY(10px);
 }
 
 footer {
-  transform: translateY(-6px);
+  transform: translateY(-8px);
 }
