@@ -14,7 +14,7 @@ export default function Home() {
         <header className="hero">
           <h1 className="logo-wrap rise" style={{ "--i": 0 } as React.CSSProperties}>
             <Image
-              src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/rasmi-logo.webp`}
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/rasmi-logo.png`}
               alt="Rasmi | رسانه رسمی"
               width={368}
               height={192}
