@@ -104,13 +104,3 @@ body {
   .t-core, .t-glow { animation: none; }
 }
 
-/* Mobile hero spacing fix */
-@media (max-width: 640px) {
-  .hero {
-    height: auto;
-    min-height: 0;
-    justify-content: flex-start;
-    padding-top: clamp(24px, 4svh, 40px);
-  }
-}
-
