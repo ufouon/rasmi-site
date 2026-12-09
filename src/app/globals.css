@@ -139,3 +139,6 @@ body {
     margin-top: 20px;
   }
 }
+.page {
+  transform: translateY(4px);
+}
