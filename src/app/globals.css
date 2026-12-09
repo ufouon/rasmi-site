@@ -121,3 +121,21 @@ body {
   justify-content: flex-start;
   padding-top: clamp(36px, 5svh, 52px);
 }
+
+.logo-wrap {
+  margin-bottom: -8px;
+}
+
+.tagline {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 24px;
+  }
+
+  .column {
+    margin-top: 20px;
+  }
+}
