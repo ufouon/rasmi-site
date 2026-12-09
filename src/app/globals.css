@@ -95,7 +95,18 @@ body {
 
 @media (max-width: 480px) { :root { --gap: 52px; } .page { padding: 0 max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); } }
 @media (max-height: 640px) { .hero { height: auto; min-height: 0; padding-bottom: 8px; } .column { margin-top: 28px; } }
+/* World map zoom and positioning */
+.map-bg svg {
+  transform: scale(1.25);
+  transform-origin: center center;
+}
 
+@media (max-width: 640px) {
+  .map-bg svg {
+    transform: scale(1.55);
+    transform-origin: center 42%;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .rise { animation: none; opacity: 1; }
   .btn, .btn:hover, .btn:active { transition: none; transform: none; }
