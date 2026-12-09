@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #000;
+  --fg: #fff;
+  --muted: #b4b9c2;
+  --dim: #7b818c;
+  --gap: 56px; /* the gap under the tagline where Tehran's point sits */
+}
+
+html { background: var(--bg); color-scheme: dark; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100svh; color: var(--fg);
+  font-family: var(--font-vazir), Tahoma, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+
+/* ---------- map background ---------- */
+.map-bg { position: fixed; inset: 0; z-index: -1; background: #000; overflow: hidden; pointer-events: none; }
+.map-bg svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.map-grid { fill: none; stroke: rgba(255,255,255,.035); stroke-width: .6; }
+.map-line { fill: none; stroke: rgba(150,158,172,.30); stroke-width: .7; stroke-linejoin: round; }
+.map-iran { fill: rgba(255,255,255,.015); stroke: rgba(200,206,216,.50); stroke-width: .9; stroke-linejoin: round; }
+.map-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 35%, rgba(0,0,0,.78) 100%); }
+
+.t-core { fill: #ff2d3d; animation: core 2.8s ease-in-out infinite; }
+.t-glow { animation: glow 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.t-ring { fill: none; stroke: #ff2d3d; stroke-width: 1; opacity: 0; transform-box: fill-box; transform-origin: center; animation: ring 4.2s ease-out infinite; }
+.t-ring-2 { animation-delay: 2.1s; }
+@keyframes core { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes glow { 0%,100% { opacity: .85; transform: scale(1); } 50% { opacity: .4; transform: scale(.82); } }
+@keyframes ring { 0% { opacity: .65; transform: scale(1); } 100% { opacity: 0; transform: scale(6.5); } }
+
+/* ---------- layout ---------- */
+.page { min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: 0 20px; }
+.hero {
+  width: 100%; max-width: 560px; height: calc(50svh - var(--gap) / 2); min-height: 270px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding-top: 24px; text-align: center;
+}
+.logo-wrap { margin: 0; line-height: 0; }
+.logo { width: clamp(170px, 24vw, 270px); height: auto; mix-blend-mode: screen; user-select: none; }
+.tagline { margin: 4px 0 0; max-width: 30em; font-size: clamp(.95rem, 2.6vw, 1.08rem); font-weight: 400; line-height: 1.9; color: #e6e8ec; text-wrap: balance; }
+
+.column { width: 100%; max-width: 440px; margin-top: var(--gap); display: flex; flex-direction: column; gap: 40px; padding-bottom: 36px; }
+.links { display: flex; flex-direction: column; gap: 12px; }
+
+/* ---------- buttons ---------- */
+.btn {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 56px; padding: 0 22px; border-radius: 18px; border: 1px solid transparent;
+  color: #fff; text-decoration: none; font-weight: 600; font-size: 1rem; line-height: 1;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .3s, border-color .3s, background-color .3s, filter .3s;
+  -webkit-tap-highlight-color: transparent; will-change: transform;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(.97); transition-duration: .08s; }
+.btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.btn-icon { display: grid; place-items: center; }
+.btn-icon svg { width: 22px; height: 22px; }
+
+.btn-telegram { min-height: 64px; font-size: 1.15rem; font-weight: 700; background: #229ED9; box-shadow: 0 0 30px rgba(34,158,217,.26), 0 6px 18px rgba(0,0,0,.45); }
+.btn-telegram .btn-icon svg { width: 26px; height: 26px; }
+.btn-telegram:hover { box-shadow: 0 0 44px rgba(34,158,217,.42), 0 8px 22px rgba(0,0,0,.5); filter: brightness(1.06); }
+
+.btn-support, .btn-collab {
+  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 6px 18px rgba(0,0,0,.35);
+}
+.btn-support { background: rgba(100,116,139,.16); border-color: rgba(148,163,184,.28); }
+.btn-support:hover { background: rgba(100,116,139,.26); border-color: rgba(148,163,184,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 26px rgba(148,163,184,.14); }
+.btn-collab { background: rgba(90,98,140,.15); border-color: rgba(160,170,220,.26); }
+.btn-collab .btn-icon { color: #c4cbf0; }
+.btn-collab:hover { background: rgba(90,98,140,.26); border-color: rgba(170,180,235,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 26px rgba(150,160,230,.16); }
+.btn-support .btn-icon { color: #c3ccd9; }
+
+.btn-bale { background: #5ECEAA; color: #04251b; font-weight: 700; box-shadow: 0 0 26px rgba(94,206,170,.20), 0 6px 18px rgba(0,0,0,.4); }
+.btn-bale:hover { box-shadow: 0 0 40px rgba(94,206,170,.36), 0 8px 22px rgba(0,0,0,.45); filter: brightness(1.05); }
+.btn-bale:focus-visible { outline-color: #5ECEAA; }
+
+/* ---------- domestic platforms ---------- */
+.domestic { display: flex; flex-direction: column; gap: 14px; }
+.domestic-title { margin: 0 0 4px; display: flex; align-items: center; gap: 14px; font-size: .92rem; font-weight: 500; color: var(--muted); text-align: center; }
+.domestic-title::before, .domestic-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(to var(--d, left), rgba(255,255,255,.18), rgba(255,255,255,0)); }
+.domestic-title::before { --d: right; }
+.note { margin: 2px 0 0; text-align: center; font-size: .82rem; line-height: 1.9; color: #a7acb6; text-wrap: balance; }
+
+/* ---------- footer ---------- */
+.footer { margin-top: auto; width: 100%; padding: 24px 0 28px; text-align: center; font-size: .75rem; line-height: 2; color: var(--dim); }
+.footer p { margin: 0; }
+
+/* ---------- load-in ---------- */
+.rise { opacity: 0; animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i, 0) * 110ms + 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 480px) { :root { --gap: 52px; } .page { padding: 0 max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); } }
+@media (max-height: 640px) { .hero { height: auto; min-height: 0; padding-bottom: 8px; } .column { margin-top: 28px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; opacity: 1; }
+  .btn, .btn:hover, .btn:active { transition: none; transform: none; }
+  .t-ring { animation: none; opacity: .35; }
+  .t-ring-2 { display: none; }
+  .t-core, .t-glow { animation: none; }
+}

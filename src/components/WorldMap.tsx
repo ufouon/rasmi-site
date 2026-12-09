@@ -1,0 +1,29 @@
+import map from "../data/world-map.json";
+
+/** Full-screen background: Natural Earth borders, Iran centred, Tehran (35.6892°N, 51.3890°E) as a pulsing red point. */
+export default function WorldMap() {
+  const [w, h] = map.viewBox;
+  const [x, y] = map.tehran;
+  return (
+    <div className="map-bg" aria-hidden="true">
+      <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid slice" focusable="false">
+        <defs>
+          <radialGradient id="tehran-glow">
+            <stop offset="0" stopColor="#ff2d3d" stopOpacity=".55" />
+            <stop offset="1" stopColor="#ff2d3d" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <path d={map.graticule} className="map-grid" />
+        <path d={map.borders} className="map-line" />
+        <path d={map.iran} className="map-iran" />
+        <g transform={`translate(${x} ${y})`}>
+          <circle r="22" fill="url(#tehran-glow)" className="t-glow" />
+          <circle r="4" className="t-ring" />
+          <circle r="4" className="t-ring t-ring-2" />
+          <circle r="3.4" className="t-core" />
+        </g>
+      </svg>
+      <div className="map-vignette" />
+    </div>
+  );
+}
