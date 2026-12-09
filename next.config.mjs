@@ -1,13 +1,22 @@
+
 /** @type {import('next').NextConfig} */
+
+const basePath =
+  process.env.GITHUB_PAGES_PROJECT === "true"
+    ? "/rasmi-site"
+    : "";
+
 const nextConfig = {
+  basePath,
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
   reactStrictMode: true,
   poweredByHeader: false,
-  // GitHub Pages serves static files only; export a fully static site.
   output: "export",
-  // next/image requires a remote image optimizer in server deployments.
-  // All project imagery is local, so disable optimization for static hosting.
-  images: { unoptimized: true },
-  // Keep URLs predictable for GitHub Pages and custom-domain hosting.
+  images: {
+    unoptimized: true,
+  },
   trailingSlash: true,
 };
 
