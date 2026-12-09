@@ -139,3 +139,12 @@ body {
     margin-top: 20px;
   }
 }
+/* Fine vertical alignment */
+.hero,
+.column {
+  transform: translateY(4px);
+}
+
+footer {
+  transform: translateY(-2px);
+}
