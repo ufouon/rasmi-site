@@ -5,7 +5,7 @@
   --fg: #fff;
   --muted: #b4b9c2;
   --dim: #7b818c;
-  --gap: 56px; /* the gap under the tagline where Tehran's point sits */
+  --gap: 36px; /* the gap under the tagline where Tehran's point sits */
 }
 
 html { background: var(--bg); color-scheme: dark; -webkit-text-size-adjust: 100%; }
@@ -40,7 +40,7 @@ body {
 }
 .logo-wrap { margin: 0; line-height: 0; }
 .logo { width: clamp(170px, 24vw, 270px); height: auto; mix-blend-mode: screen; user-select: none; }
-.tagline { margin: 4px 0 0; max-width: 30em; font-size: clamp(.95rem, 2.6vw, 1.08rem); font-weight: 400; line-height: 1.9; color: #e6e8ec; text-wrap: balance; }
+.tagline { margin: 0;; max-width: 30em; font-size: clamp(.95rem, 2.6vw, 1.08rem); font-weight: 400; line-height: 1.9; color: #e6e8ec; text-wrap: balance; }
 
 .column { width: 100%; max-width: 440px; margin-top: var(--gap); display: flex; flex-direction: column; gap: 40px; padding-bottom: 36px; }
 .links { display: flex; flex-direction: column; gap: 12px; }
@@ -119,5 +119,5 @@ body {
   height: auto;
   min-height: 0;
   justify-content: flex-start;
-  padding-top: clamp(24px, 4svh, 40px);
+  padding-top: clamp(36px, 5svh, 52px);
 }
