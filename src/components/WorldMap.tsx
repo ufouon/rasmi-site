@@ -3,8 +3,8 @@ import map from "../data/world-map.json";
 /** Full-screen background: Natural Earth borders, Iran centred, Tehran marker positioned on the capital. */
 export default function WorldMap() {
   const [w, h] = map.viewBox;
-  // The map artwork is centered on Iran; this point places Tehran within the country's outline.
-  const [x, y] = [817, 458];
+  // The map artwork is centered on Iran; this point aligns the marker with the user's indicated white point on the map.
+  const [x, y] = [809, 455];
   return (
     <div className="map-bg" aria-hidden="true">
       <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid slice" focusable="false">
