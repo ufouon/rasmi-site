@@ -28,7 +28,15 @@ export default function Home() {
       <main className="site-shell">
         <header className="topbar rise" style={{ "--i": 0 } as React.CSSProperties}>
           <a className="topbar-brand" href="#home" aria-label="رسانه رسمی">
-            <span className="brand-mark">ر</span>
+            <span className="brand-mark">
+              <Image
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/rasmi-logo.png`}
+                alt=""
+                width={368}
+                height={192}
+                className="brand-logo"
+              />
+            </span>
             <span className="brand-name">رسانه رسمی</span>
           </a>
           <span className="topbar-label">
@@ -54,7 +62,7 @@ export default function Home() {
             روایت روشن از ایران و جهان
           </p>
           <h1 className="hero-title rise" id="hero-title" style={{ "--i": 3 } as React.CSSProperties}>
-            خبر را <span>دقیق‌تر</span> دنبال کنید.
+            روایت خبر، با نگاه <span>رسمی</span>.
           </h1>
           <p className="hero-description rise" style={{ "--i": 4 } as React.CSSProperties}>
             {SITE_DESCRIPTION}
@@ -63,8 +71,7 @@ export default function Home() {
 
         <section className="connect-section rise" style={{ "--i": 5 } as React.CSSProperties} aria-labelledby="connect-title">
           <div className="section-heading">
-            <span className="section-kicker">با رسانه رسمی همراه شوید</span>
-            <h2 id="connect-title">راه‌های ارتباطی</h2>
+            <h2 id="connect-title">با رسانه رسمی همراه شوید</h2>
           </div>
 
           <a href={LINKS.telegram} target="_blank" rel="noopener noreferrer" className="action-card action-primary">
@@ -73,7 +80,7 @@ export default function Home() {
               <strong>ورود به کانال تلگرام</strong>
               <small>دنبال‌کردن تازه‌ترین خبرها و تحولات</small>
             </span>
-            <span className="action-arrow" aria-hidden="true">←</span>
+            <span className="action-arrow" aria-hidden="true">→</span>
           </a>
 
           <div className="action-grid">
@@ -84,7 +91,7 @@ export default function Home() {
                   <strong>{action.title}</strong>
                   <small>{action.description}</small>
                 </span>
-                <span className="action-arrow" aria-hidden="true">←</span>
+                <span className="action-arrow" aria-hidden="true">→</span>
               </a>
             ))}
           </div>
@@ -99,7 +106,7 @@ export default function Home() {
           <a href={LINKS.bale} target="_blank" rel="noopener noreferrer" className="bale-link">
             <span className="bale-icon"><BaleIcon /></span>
             <span>دنبال کردن در بله</span>
-            <span className="action-arrow" aria-hidden="true">←</span>
+            <span className="action-arrow" aria-hidden="true">→</span>
           </a>
         </section>
 
