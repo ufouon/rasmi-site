@@ -43,7 +43,7 @@ export default function Home() {
             روایت روشن از ایران و جهان
           </p>
           <h1 className="hero-title rise" id="hero-title" style={{ "--i": 2 } as React.CSSProperties}>
-            روایت خبر، با نگاه <span>رسمی</span>.
+            خبر را از منبع <span>رسمی</span> دنبال کنید.
           </h1>
           <p className="hero-description rise" style={{ "--i": 3 } as React.CSSProperties}>
             {SITE_DESCRIPTION}
