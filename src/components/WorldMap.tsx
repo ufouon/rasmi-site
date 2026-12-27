@@ -1,9 +1,10 @@
 import map from "../data/world-map.json";
 
-/** Full-screen background: Natural Earth borders, Iran centred, Tehran (35.6892°N, 51.3890°E) as a pulsing red point. */
+/** Full-screen background: Natural Earth borders, Iran centred, Tehran marker positioned on the capital. */
 export default function WorldMap() {
   const [w, h] = map.viewBox;
-  const [x, y] = map.tehran;
+  // The map artwork is centered on Iran; this point aligns the marker with the user's indicated white point on the map.
+  const [x, y] = [809, 455];
   return (
     <div className="map-bg" aria-hidden="true">
       <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid slice" focusable="false">

@@ -1,64 +1,95 @@
-
 import Image from "next/image";
 import Footer from "../components/Footer";
-import LinkButton from "../components/LinkButton";
 import WorldMap from "../components/WorldMap";
 import { BaleIcon, SendIcon, SupportIcon, TelegramIcon } from "../components/Icons";
 import { LINKS, SITE_DESCRIPTION } from "../lib/links";
+
+const actions = [
+  {
+    href: LINKS.support,
+    title: "پشتیبانی رسانه",
+    description: "ارتباط مستقیم با تیم پشتیبانی",
+    icon: <SupportIcon />,
+    className: "action-card action-secondary",
+  },
+  {
+    href: LINKS.collab,
+    title: "ارسال سوژه و همکاری",
+    description: "پیشنهاد خبر، گزارش و همکاری رسانه‌ای",
+    icon: <SendIcon />,
+    className: "action-card action-secondary",
+  },
+];
 
 export default function Home() {
   return (
     <>
       <WorldMap />
-      <main className="page">
-        <header className="hero">
-          <h1 className="logo-wrap rise" style={{ "--i": 0 } as React.CSSProperties}>
+      <main className="site-shell">
+        <section className="hero" id="home" aria-labelledby="hero-title">
+          <div className="hero-logo rise" style={{ "--i": 0 } as React.CSSProperties}>
             <Image
               src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/rasmi-logo.png`}
-              alt="Rasmi | رسانه رسمی"
+              alt="رسمی"
               width={368}
               height={192}
               priority
-              sizes="(max-width: 640px) 220px, 280px"
+              sizes="(max-width: 640px) 190px, 230px"
               className="logo"
             />
+          </div>
+
+          <p className="eyebrow rise" style={{ "--i": 1 } as React.CSSProperties}>
+            روایت روشن از ایران و جهان
+          </p>
+          <h1 className="hero-title rise" id="hero-title" style={{ "--i": 2 } as React.CSSProperties}>
+            خبر را از منبع <span>رسمی</span> دنبال کنید.
           </h1>
-          <p className="tagline rise" style={{ "--i": 1 } as React.CSSProperties}>
+          <p className="hero-description rise" style={{ "--i": 3 } as React.CSSProperties}>
             {SITE_DESCRIPTION}
           </p>
-        </header>
+        </section>
 
-        <div className="column">
-          <nav className="links" aria-label="ارتباط با رسانه رسمی">
-            <div className="rise" style={{ "--i": 3 } as React.CSSProperties}>
-              <LinkButton href={LINKS.telegram} variant="telegram" icon={<TelegramIcon />}>
-                ورود به کانال تلگرام
-              </LinkButton>
-            </div>
-            <div className="rise" style={{ "--i": 4 } as React.CSSProperties}>
-              <LinkButton href={LINKS.support} variant="support" icon={<SupportIcon />}>
-                پشتیبانی کانال
-              </LinkButton>
-            </div>
-            <div className="rise" style={{ "--i": 5 } as React.CSSProperties}>
-              <LinkButton href={LINKS.collab} variant="collab" icon={<SendIcon />}>
-                ارسال سوژه و همکاری
-              </LinkButton>
-            </div>
-          </nav>
+        <section className="connect-section rise" style={{ "--i": 4 } as React.CSSProperties} aria-labelledby="connect-title">
+          <div className="section-heading">
+            <h2 id="connect-title">با رسانه رسمی همراه شوید</h2>
+          </div>
 
-          <section className="domestic rise" style={{ "--i": 6 } as React.CSSProperties} aria-labelledby="domestic-title">
-            <h2 id="domestic-title" className="domestic-title">
-              <span>رسانه رسمی در پلتفرم‌های داخلی</span>
-            </h2>
-            <LinkButton href={LINKS.bale} variant="bale" icon={<BaleIcon />}>
-              دنبال کردن در «بله»
-            </LinkButton>
-            <p className="note">
-              اگر اینترنت بین‌الملل دچار اختلال یا قطعی شد، کانال ما در بله را داشته باشید.
-            </p>
-          </section>
-        </div>
+          <a href={LINKS.telegram} target="_blank" rel="noopener noreferrer" className="action-card action-primary">
+            <span className="action-icon"><TelegramIcon /></span>
+            <span className="action-copy">
+              <strong>ورود به کانال تلگرام</strong>
+              <small>دنبال‌کردن تازه‌ترین خبرها و تحولات</small>
+            </span>
+            <span className="action-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <div className="action-grid">
+            {actions.map((action) => (
+              <a key={action.title} href={action.href} target="_blank" rel="noopener noreferrer" className={action.className}>
+                <span className="action-icon">{action.icon}</span>
+                <span className="action-copy">
+                  <strong>{action.title}</strong>
+                  <small>{action.description}</small>
+                </span>
+                <span className="action-arrow" aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section className="domestic-card rise" style={{ "--i": 5 } as React.CSSProperties} aria-labelledby="domestic-title">
+          <div className="domestic-copy">
+            <span className="domestic-kicker">همراه در روزهای اختلال اینترنت</span>
+            <h2 id="domestic-title">رسانه رسمی در پلتفرم‌های داخلی</h2>
+            <p>برای دسترسی پایدارتر به اخبار، کانال ما در بله را نیز دنبال کنید.</p>
+          </div>
+          <a href={LINKS.bale} target="_blank" rel="noopener noreferrer" className="bale-link">
+            <span className="bale-icon"><BaleIcon /></span>
+            <span>دنبال کردن در بله</span>
+            <span className="action-arrow" aria-hidden="true">→</span>
+          </a>
+        </section>
 
         <Footer />
       </main>
