@@ -26,27 +26,8 @@ export default function Home() {
     <>
       <WorldMap />
       <main className="site-shell">
-        <header className="topbar rise" style={{ "--i": 0 } as React.CSSProperties}>
-          <a className="topbar-brand" href="#home" aria-label="رسانه رسمی">
-            <span className="brand-mark">
-              <Image
-                src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/rasmi-logo.png`}
-                alt=""
-                width={368}
-                height={192}
-                className="brand-logo"
-              />
-            </span>
-            <span className="brand-name">رسانه رسمی</span>
-          </a>
-          <span className="topbar-label">
-            <span className="status-dot" />
-            رسانه خبری فارسی
-          </span>
-        </header>
-
         <section className="hero" id="home" aria-labelledby="hero-title">
-          <div className="hero-logo rise" style={{ "--i": 1 } as React.CSSProperties}>
+          <div className="hero-logo rise" style={{ "--i": 0 } as React.CSSProperties}>
             <Image
               src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/rasmi-logo.png`}
               alt="رسمی"
@@ -58,18 +39,18 @@ export default function Home() {
             />
           </div>
 
-          <p className="eyebrow rise" style={{ "--i": 2 } as React.CSSProperties}>
+          <p className="eyebrow rise" style={{ "--i": 1 } as React.CSSProperties}>
             روایت روشن از ایران و جهان
           </p>
-          <h1 className="hero-title rise" id="hero-title" style={{ "--i": 3 } as React.CSSProperties}>
+          <h1 className="hero-title rise" id="hero-title" style={{ "--i": 2 } as React.CSSProperties}>
             روایت خبر، با نگاه <span>رسمی</span>.
           </h1>
-          <p className="hero-description rise" style={{ "--i": 4 } as React.CSSProperties}>
+          <p className="hero-description rise" style={{ "--i": 3 } as React.CSSProperties}>
             {SITE_DESCRIPTION}
           </p>
         </section>
 
-        <section className="connect-section rise" style={{ "--i": 5 } as React.CSSProperties} aria-labelledby="connect-title">
+        <section className="connect-section rise" style={{ "--i": 4 } as React.CSSProperties} aria-labelledby="connect-title">
           <div className="section-heading">
             <h2 id="connect-title">با رسانه رسمی همراه شوید</h2>
           </div>
@@ -97,7 +78,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="domestic-card rise" style={{ "--i": 6 } as React.CSSProperties} aria-labelledby="domestic-title">
+        <section className="domestic-card rise" style={{ "--i": 5 } as React.CSSProperties} aria-labelledby="domestic-title">
           <div className="domestic-copy">
             <span className="domestic-kicker">همراه در روزهای اختلال اینترنت</span>
             <h2 id="domestic-title">رسانه رسمی در پلتفرم‌های داخلی</h2>
